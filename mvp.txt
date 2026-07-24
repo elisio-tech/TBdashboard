@@ -1,0 +1,195 @@
+1. Autenticação
+
+Firebase Auth:
+
+Funcionalidades:
+
+Login
+Logout
+Recuperar senha
+Verificar usuário autenticado
+Manter sessão
+2. Coleção de usuários (Firestore)
+
+Estrutura:
+
+users
+ |
+ └── uid
+      |
+      ├── name
+      ├── email
+      ├── phone
+      ├── role
+      ├── status
+      ├── createdAt
+
+Exemplo:
+
+{
+  "name": "Maria António",
+  "email": "maria@hospital.com",
+  "role": "doctor",
+  "status": "active"
+}
+Perfis do sistema TB
+Admin
+
+Pode:
+
+✓ Criar usuários
+✓ Editar usuários
+✓ Bloquear usuários
+✓ Ver relatórios
+✓ Gerir configurações
+Doutor
+
+Pode:
+
+✓ Ver pacientes
+✓ Criar diagnóstico
+✓ Atualizar tratamento
+✓ Ver histórico clínico
+Enfermeiro
+
+Pode:
+
+✓ Ver pacientes
+✓ Registrar acompanhamento
+✓ Registrar toma de medicamentos
+✓ Registrar visitas
+Laboratório
+
+Pode:
+
+✓ Ver pedidos de exames
+✓ Inserir resultados
+Gestor
+
+Pode:
+
+✓ Dashboard
+✓ Indicadores
+✓ Relatórios
+Firestore Collections
+
+Eu começaria assim:
+
+users
+ |
+patients
+ |
+diagnoses
+ |
+treatments
+ |
+appointments
+ |
+exams
+ |
+reports
+Estrutura Next.js
+src/
+
+app/
+ ├── login/
+ │    └── page.tsx
+ │
+ ├── dashboard/
+ │    └── page.tsx
+ │
+ └── users/
+      └── page.tsx
+
+
+features/
+
+ ├── auth/
+ │    ├── firebase.ts
+ │    ├── auth-provider.tsx
+ │    ├── login-form.tsx
+ │    └── auth.service.ts
+ │
+ ├── users/
+ │    ├── user-form.tsx
+ │    ├── user-table.tsx
+ │    └── user.service.ts
+AuthProvider
+
+Controla usuário logado:
+
+<AuthProvider>
+   <App />
+</AuthProvider>
+
+Exemplo:
+
+const { user } = useAuth();
+Middleware de proteção
+
+Rotas:
+
+/dashboard
+/patients
+/users
+/reports
+
+Se não estiver logado:
+
+/login
+Sidebar baseada no perfil
+
+Exemplo:
+
+const menus = {
+ admin: [
+   "Dashboard",
+   "Pacientes",
+   "Usuários",
+   "Relatórios"
+ ],
+
+ doctor:[
+   "Dashboard",
+   "Pacientes",
+   "Tratamentos"
+ ],
+
+ nurse:[
+   "Dashboard",
+   "Acompanhamento"
+ ]
+}
+Firebase Security Rules (importante)
+
+Exemplo:
+
+Somente admin cria usuários:
+
+match /users/{userId} {
+
+ allow create:
+ if request.auth.token.role == "admin";
+
+}
+
+Para o MVP inicial eu faria nesta ordem:
+
+Sprint 1
+
+✅ Firebase configurado
+✅ Login/logout
+✅ AuthProvider
+✅ Proteção de rotas
+
+Sprint 2
+
+✅ CRUD usuários
+✅ Roles
+✅ Status ativo/inativo
+
+Sprint 3
+
+✅ Sidebar dinâmica
+✅ Firestore Rules
+✅ Auditoria de ações
