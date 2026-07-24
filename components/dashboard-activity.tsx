@@ -40,7 +40,9 @@ export function DashboardActivity() {
     <DashboardCard className="gap-0">
       <CardHeader className="border-b">
         <CardTitle>Registro de atividades</CardTitle>
-        <CardDescription>Latest updates in your workspace.</CardDescription>
+        <CardDescription>
+          Histórico de atividades dos últimos 7 dias
+        </CardDescription>
       </CardHeader>
       <CardContent className="px-0">
         <ul className="flex flex-col divide-y divide-border">

@@ -1,5 +1,7 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+import { Toaster } from "sileo";
+
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
@@ -22,7 +24,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.className} antialiased`}>
-        <TooltipProvider>{children}</TooltipProvider>
+        <TooltipProvider>
+          <Toaster position="top-center" />
+          {children}
+        </TooltipProvider>
       </body>
     </html>
   );
