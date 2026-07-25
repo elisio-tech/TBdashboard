@@ -27,7 +27,7 @@ export function AppSidebar() {
       variant="sidebar"
     >
       <SidebarHeader className="h-14 justify-center border-b px-2">
-        <SidebarMenuButton render={<a href="#link" />}>
+        <SidebarMenuButton render={<a href="#" />}>
           <LogoIcon />
           <span className="font-medium text-foreground!">Hospital</span>
         </SidebarMenuButton>

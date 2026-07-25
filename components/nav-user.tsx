@@ -1,5 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
+import { useState, useEffect } from "react";
+
+import { getCurrentUser, logout } from "@/lib/firebase/auth";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -11,26 +17,53 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+import { User } from "firebase/auth";
+
 import { UserIcon, SettingsIcon, LogOutIcon } from "lucide-react";
 
-const user = {
-  name: "Shaban Haider",
-  email: "shaban@efferd.com",
-  avatar: "https://github.com/shabanhr.png",
-};
-
 export function NavUser() {
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    async function loadUser() {
+      const currentUser = await getCurrentUser();
+
+      setUser(currentUser);
+    }
+
+    loadUser();
+  }, []);
+
+  if (!user) return null;
+
+  async function handleLogout() {
+    try {
+      await logout();
+
+      router.replace("/login");
+    } catch (error) {
+      console.error("Erro ao sair:", error);
+    }
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
           <button
             type="button"
-            className="rounded-full focus:outline-none focus:ring-2 focus:ring-ring"
+            className="rounded-full focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
           >
             <Avatar className="size-8">
-              <AvatarImage src={user.avatar} />
-              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+              <AvatarImage src={user.photoURL ?? ""} />
+              <AvatarFallback>
+                {(
+                  user.displayName?.charAt(0) ??
+                  user.email?.charAt(0) ??
+                  "A"
+                ).toUpperCase()}
+              </AvatarFallback>
             </Avatar>
           </button>
         }
@@ -40,12 +73,18 @@ export function NavUser() {
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex items-center gap-3 px-2 py-2">
             <Avatar className="size-10">
-              <AvatarImage src={user.avatar} />
-              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+              <AvatarImage src={user.photoURL ?? ""} />
+              <AvatarFallback>
+                {(
+                  user.displayName?.charAt(0) ??
+                  user.email?.charAt(0) ??
+                  "A"
+                ).toUpperCase()}
+              </AvatarFallback>
             </Avatar>
 
             <div>
-              <span className="font-medium text-foreground">{user.name}</span>
+              <span className="font-medium text-foreground">{user.uid}</span>
 
               <br />
 
@@ -73,7 +112,11 @@ export function NavUser() {
         <DropdownMenuSeparator />
 
         <DropdownMenuGroup>
-          <DropdownMenuItem variant="destructive" className="cursor-pointer">
+          <DropdownMenuItem
+            variant="destructive"
+            className="cursor-pointer"
+            onClick={handleLogout}
+          >
             <LogOutIcon />
             Sair
           </DropdownMenuItem>

@@ -4,15 +4,17 @@ import {
   signOut,
   onAuthStateChanged,
   createUserWithEmailAndPassword,
+  User,
 } from "firebase/auth";
 
 import { firebaseApp } from "@/lib/firebase/config";
 
 export const auth = getAuth(firebaseApp);
 
-export function getCurrentUser() {
+export function getCurrentUser(): Promise<User | null> {
   return new Promise((resolve) => {
-    onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      unsubscribe();
       resolve(user);
     });
   });

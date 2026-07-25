@@ -38,7 +38,7 @@ const items = [
 export function DashboardActivity() {
   return (
     <DashboardCard className="gap-0">
-      <CardHeader className="border-b">
+      <CardHeader className="border-b  mt-0.5">
         <CardTitle>Registro de atividades</CardTitle>
         <CardDescription>
           Histórico de atividades dos últimos 7 dias
