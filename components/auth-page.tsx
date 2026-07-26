@@ -10,7 +10,6 @@ import { LogoIcon } from "@/components/logo";
 
 import z from "zod";
 
-import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import {
   InputGroup,
@@ -129,7 +128,10 @@ export function AuthPage() {
         </div>
 
         <div className="mx-auto space-y-4 sm:w-sm">
-          <Logo className="h-4.5 lg:hidden" />
+          <div className="flex items-center space-x-2">
+            <LogoIcon className="w-4" />
+            <span className="font-medium text-foreground!">Hospital</span>
+          </div>
           <div className="flex flex-col space-y-1">
             <h1 className="font-bold text-2xl tracking-wide">Fazer login</h1>
             <p className="text-base text-muted-foreground">

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { cn } from "@/lib/utils";
 import { LogoIcon } from "@/components/logo";
 import {
@@ -27,7 +29,7 @@ export function AppSidebar() {
       variant="sidebar"
     >
       <SidebarHeader className="h-14 justify-center border-b px-2">
-        <SidebarMenuButton render={<a href="#" />}>
+        <SidebarMenuButton render={<Link href="/" />}>
           <LogoIcon />
           <span className="font-medium text-foreground!">Hospital</span>
         </SidebarMenuButton>
@@ -54,6 +56,7 @@ export function AppSidebar() {
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
+        
       </SidebarFooter>
     </Sidebar>
   );

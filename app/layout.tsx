@@ -1,5 +1,6 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Providers from "@/app/providers";
+import { ThemeProvider } from "@/components/theme-provider";
 
 import { Toaster } from "sileo";
 
@@ -23,12 +24,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.className} antialiased`}>
-        <TooltipProvider>
-          <Toaster position="bottom-right" />
-          <Providers>{children}</Providers>
-        </TooltipProvider>
+    /* ADICIONADO: suppressHydrationWarning é OBRIGATÓRIO no next-themes */
+    <html lang="pt-BR" suppressHydrationWarning>
+      <body
+        className={`${geistSans.className} bg-background text-foreground antialiased`}
+      >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Providers>
+            <TooltipProvider>
+              <div className="relative z-9999">
+                <Toaster position="top-center" />
+              </div>
+              {children}
+            </TooltipProvider>
+          </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );

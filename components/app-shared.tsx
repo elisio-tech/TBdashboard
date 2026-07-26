@@ -12,7 +12,6 @@ import {
   TrendingUpIcon,
   SettingsIcon,
   HelpCircleIcon,
-  BookOpenIcon,
 } from "lucide-react";
 
 export type SidebarNavItem = {

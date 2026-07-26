@@ -19,6 +19,7 @@ import {
 import { DashboardCard } from "@/components/dashboard-card";
 import { ArrowRightIcon } from "lucide-react";
 import { Badge } from "./ui/badge";
+import Link from "next/link";
 
 const patients = [
   {
@@ -105,7 +106,7 @@ export function DashboardInvoices() {
         <Button
           className="relative"
           variant="ghost"
-          render={<a href="/#" />}
+          render={<Link href="/#" />}
           nativeButton={false}
         >
           Ver registros de pacientes
