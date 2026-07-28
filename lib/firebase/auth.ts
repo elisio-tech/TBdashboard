@@ -37,7 +37,27 @@ export async function login(email: string, password: string) {
 
 // loginOut
 export async function logout() {
-  await signOut(auth);
+  try {
+    await destroySession();
+  } finally {
+    await signOut(auth);
+  }
+}
+
+export async function destroySession() {
+  await fetch("/api/auth/session", { method: "DELETE" });
+}
+
+export async function createSession(user: User) {
+  const idToken = await user.getIdToken();
+  const response = await fetch("/api/auth/session", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${idToken}` },
+  });
+
+  if (!response.ok) {
+    throw new Error("Não foi possível criar a sessão.");
+  }
 }
 
 // sign up function

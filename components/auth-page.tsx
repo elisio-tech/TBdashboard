@@ -2,7 +2,7 @@
 
 import { getFirebaseErrorMessage } from "@/lib/firebase/firebase-errors";
 
-import { login } from "@/lib/firebase/auth";
+import { createSession, login } from "@/lib/firebase/auth";
 
 import { sileo } from "sileo";
 
@@ -64,7 +64,8 @@ export function AuthPage() {
     setLoading(true);
 
     try {
-      await login(validation.data.email, validation.data.password);
+      const user = await login(validation.data.email, validation.data.password);
+      await createSession(user);
 
       sileo.success({
         title: "Login com sucesso",

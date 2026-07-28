@@ -1,5 +1,5 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Providers from "@/app/providers";
+
 import { ThemeProvider } from "@/components/theme-provider";
 
 import { Toaster } from "sileo";
@@ -34,14 +34,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Providers>
+          <>
             <TooltipProvider>
               <div className="relative z-9999">
                 <Toaster position="top-center" />
               </div>
               {children}
             </TooltipProvider>
-          </Providers>
+          </>
         </ThemeProvider>
       </body>
     </html>

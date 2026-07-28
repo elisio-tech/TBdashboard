@@ -1,10 +1,10 @@
 import { db } from "@/lib/firebase/config";
-import { doc, serverTimestamp, setDoc, getDoc } from "firebase/firestore";
+import { register } from "@/lib/firebase/auth";
 import type { UserData } from "@/types/user";
 
-import { register } from "@/lib/firebase/auth";
+import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 
-interface CreateUserData {
+export interface CreateUserData {
   fname: string;
   lname: string;
   email: string;
@@ -15,19 +15,17 @@ interface CreateUserData {
   role: "admin" | "doctor" | "nurse" | "analyst";
 }
 
-export async function createUser(data: CreateUserData) {
-  const user = await register(data.email, data.password);
+const usersCollection = "users";
 
-  const uid = user.uid;
+function getUserDocument(uid: string) {
+  return doc(db, usersCollection, uid);
+}
 
-  await setDoc(doc(db, "users", uid), {
-    fname: data.fname,
-    lname: data.lname,
-    email: data.email,
-    phone: data.phone,
-    country: data.country,
-    gender: data.gender,
-    role: data.role,
+export async function createUser({ password, ...profile }: CreateUserData): Promise<string> {
+  const { uid } = await register(profile.email, password);
+
+  await setDoc(getUserDocument(uid), {
+    ...profile,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
@@ -35,18 +33,15 @@ export async function createUser(data: CreateUserData) {
   return uid;
 }
 
-// get users
-export async function getUserProfile(
-  uid: string
-): Promise<UserData | null> {
-  const snapshot = await getDoc(doc(db, "users", uid));
+export async function getUserProfile(uid: string): Promise<UserData | null> {
+  const userSnapshot = await getDoc(getUserDocument(uid));
 
-  if (!snapshot.exists()) {
+  if (!userSnapshot.exists()) {
     return null;
   }
 
   return {
-    id: snapshot.id,
-    ...(snapshot.data() as Omit<UserData, "id">),
+    id: userSnapshot.id,
+    ...(userSnapshot.data() as Omit<UserData, "id">),
   };
 }
