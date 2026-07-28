@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
 import { getCurrentUser, logout } from "@/lib/firebase/auth";
+import { getUserProfile } from "@/services/users";
+import { UserData } from "@/types/user";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -24,12 +26,19 @@ import { UserIcon, SettingsIcon, LogOutIcon } from "lucide-react";
 export function NavUser() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<UserData | null>(null);
 
   useEffect(() => {
     async function loadUser() {
       const currentUser = await getCurrentUser();
 
+      if (!currentUser) return;
+
       setUser(currentUser);
+
+      const userProfile = await getUserProfile(currentUser.uid);
+
+      setProfile(userProfile);
     }
 
     loadUser();
@@ -58,11 +67,7 @@ export function NavUser() {
             <Avatar className="size-8">
               <AvatarImage src={user.photoURL ?? ""} />
               <AvatarFallback>
-                {(
-                  user.displayName?.charAt(0) ??
-                  user.email?.charAt(0) ??
-                  "A"
-                ).toUpperCase()}
+                {(profile?.fname.charAt(0) ?? "A").toUpperCase()}
               </AvatarFallback>
             </Avatar>
           </button>
@@ -75,16 +80,14 @@ export function NavUser() {
             <Avatar className="size-10">
               <AvatarImage src={user.photoURL ?? ""} />
               <AvatarFallback>
-                {(
-                  user.displayName?.charAt(0) ??
-                  user.email?.charAt(0) ??
-                  "A"
-                ).toUpperCase()}
+                {(profile?.fname.charAt(0) ?? "A").toUpperCase()}
               </AvatarFallback>
             </Avatar>
 
             <div>
-              <span className="font-medium text-foreground">{user.uid}</span>
+              <span className="font-medium text-foreground">
+                {profile?.fname} {profile?.lname}
+              </span>
 
               <br />
 

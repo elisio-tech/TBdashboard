@@ -33,7 +33,7 @@ export const navGroups: SidebarNavGroup[] = [
     items: [
       {
         title: "Dashboard",
-        path: "#/dashboard",
+        path: "/",
         icon: <LayoutGridIcon />,
         isActive: true,
       },
@@ -97,7 +97,7 @@ export const navGroups: SidebarNavGroup[] = [
     items: [
       {
         title: "Utilizadores",
-        path: "#/users",
+        path: "/users",
         icon: <UserCogIcon />,
       },
       {

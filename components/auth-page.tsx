@@ -1,5 +1,7 @@
 "use client";
 
+import { getFirebaseErrorMessage } from "@/lib/firebase/firebase-errors";
+
 import { login } from "@/lib/firebase/auth";
 
 import { sileo } from "sileo";
@@ -19,6 +21,7 @@ import {
 import { FloatingPaths } from "@/components/floating-paths";
 import { ShieldUser, AtSignIcon } from "lucide-react";
 import { useState } from "react";
+import { Spinner } from "@/components/ui/spinner";
 
 const loginSchema = z.object({
   email: z.string().email("Informe um email válido"),
@@ -78,7 +81,7 @@ export function AuthPage() {
 
       sileo.error({
         title: "Erro ao fazer login",
-        description: "Email ou palavra passe incorretos.",
+        description: getFirebaseErrorMessage(error),
         fill: "black",
         styles: {
           title: "text-white!",
@@ -145,7 +148,7 @@ export function AuthPage() {
               <p className="text-start text-muted-foreground text-xs">Email*</p>
               <InputGroup>
                 <InputGroupInput
-                  placeholder="your.email@example.com"
+                  placeholder="exemplo@gmail.com"
                   type="email"
                   value={email}
                   onChange={(e) => {
@@ -200,7 +203,14 @@ export function AuthPage() {
               type="submit"
               disabled={loading}
             >
-              {loading ? <>Entrando...</> : "Entrar"}
+              {loading ? (
+                <>
+                  <Spinner className="mr-2" />
+                  Entrando...
+                </>
+              ) : (
+                "Entrar"
+              )}
             </Button>
           </form>
           <p className="mt-8 text-muted-foreground text-sm">
