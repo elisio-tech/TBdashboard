@@ -56,6 +56,10 @@ export async function createSession(user: User) {
   });
 
   if (!response.ok) {
+    if (response.status === 429) {
+      throw new Error("Muitas tentativas. Aguarde um minuto e tente novamente.");
+    }
+
     throw new Error("Não foi possível criar a sessão.");
   }
 }

@@ -53,6 +53,10 @@ const firebaseErrors: Record<string, string> = {
 };
 
 export function getFirebaseErrorMessage(error: unknown): string {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
   if (!(error instanceof FirebaseError)) {
     return "Ocorreu um erro inesperado. Tente novamente.";
   }

@@ -1,0 +1,74 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return signedIn() && request.auth.token.role == role;
+    }
+
+    function hasAnyRole(roles) {
+      return signedIn() && request.auth.token.role in roles;
+    }
+
+    function isAdmin() {
+      return hasRole('admin');
+    }
+
+    function isClinicalStaff() {
+      return hasAnyRole(['admin', 'doctor', 'nurse']);
+    }
+
+    match /users/{userId} {
+      allow get: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow list, create, update, delete: if isAdmin();
+    }
+
+    match /patients/{patientId} {
+      allow read: if isClinicalStaff();
+      allow create, update: if hasAnyRole(['admin', 'doctor']);
+      allow delete: if isAdmin();
+    }
+
+    match /diagnoses/{diagnosisId} {
+      allow read: if isClinicalStaff();
+      allow create, update: if hasAnyRole(['admin', 'doctor']);
+      allow delete: if isAdmin();
+    }
+
+    match /treatments/{treatmentId} {
+      allow read: if isClinicalStaff();
+      allow create, update: if hasAnyRole(['admin', 'doctor']);
+      allow delete: if isAdmin();
+    }
+
+    match /appointments/{appointmentId} {
+      allow read: if isClinicalStaff();
+      allow create, update: if hasAnyRole(['admin', 'doctor', 'nurse']);
+      allow delete: if hasAnyRole(['admin', 'doctor']);
+    }
+
+    match /exams/{examId} {
+      allow read: if hasAnyRole(['admin', 'doctor', 'nurse', 'lab']);
+      allow create, update: if hasAnyRole(['admin', 'doctor', 'lab']);
+      allow delete: if isAdmin();
+    }
+
+    match /reports/{reportId} {
+      allow read: if hasAnyRole(['admin', 'manager']);
+      allow write: if isAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if hasAnyRole(['admin', 'manager']);
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

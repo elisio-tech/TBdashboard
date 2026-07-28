@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "bootstrap:admin": "node --env-file=.env scripts/set-initial-admin.mjs",
+    "deploy:firestore-rules": "node --env-file=.env scripts/deploy-firestore-rules.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -34,6 +36,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.11",
+    "firebase-tools": "^15.2.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
