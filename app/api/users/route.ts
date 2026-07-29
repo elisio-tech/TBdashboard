@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { SESSION_COOKIE_NAME } from "@/lib/auth/session";
 import { getFirebaseAdminAuth, getFirebaseAdminDb } from "@/lib/firebase/admin";
+import { getFirebaseErrorMessage } from "@/lib/firebase/firebase-errors";
 
 const createUserSchema = z.object({
   fname: z.string().trim().min(1).max(100),
@@ -64,6 +65,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ uid: user.uid }, { status: 201 });
   } catch (error) {
     console.error("Erro ao criar utilizador:", error);
-    return errorResponse("Não foi possível criar o utilizador.", 500);
+    return errorResponse(getFirebaseErrorMessage(error), 500);
   }
 }

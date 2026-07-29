@@ -53,17 +53,21 @@ const firebaseErrors: Record<string, string> = {
 };
 
 export function getFirebaseErrorMessage(error: unknown): string {
+  // Firebase Admin errors are not instances of FirebaseError, but both SDKs
+  // expose the error code in the same format.
+  const code =
+    error instanceof FirebaseError ||
+    (typeof error === "object" && error !== null && "code" in error)
+      ? (error as { code?: unknown }).code
+      : undefined;
+
+  if (typeof code === "string" && firebaseErrors[code]) {
+    return firebaseErrors[code];
+  }
+
   if (error instanceof Error) {
     return error.message;
   }
 
-  if (!(error instanceof FirebaseError)) {
-    return "Ocorreu um erro inesperado. Tente novamente.";
-  }
-
-  return (
-    firebaseErrors[error.code] ??
-    error.message ??
-    "Ocorreu um erro inesperado."
-  );
+  return "Ocorreu um erro inesperado. Tente novamente.";
 }
