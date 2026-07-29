@@ -1,4 +1,4 @@
-# TBdashboard
+# NETCARE
 
 Sistema de gestão, controle e monitoramento de pacientes com tuberculose.
 
