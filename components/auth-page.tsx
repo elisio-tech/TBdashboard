@@ -100,7 +100,7 @@ export function AuthPage() {
         <div className="absolute inset-0 bg-linear-to-b from-transparent via-transparent to-background" />
         <div className="flex items-center space-x-2">
           <LogoIcon className="w-4" />
-          <span className="font-medium text-foreground!">Hospital</span>
+          <span className="font-medium text-foreground!">Netcare</span>
         </div>
 
         <div className="z-10 mt-auto">
@@ -111,7 +111,7 @@ export function AuthPage() {
               maior precisão e eficiência.&rdquo;
             </p>
             <footer className="font-mono font-semibold text-sm">
-              Hospital
+              Netcare
             </footer>
           </blockquote>
         </div>
@@ -134,7 +134,7 @@ export function AuthPage() {
         <div className="mx-auto space-y-4 sm:w-sm">
           <div className="flex items-center space-x-2">
             <LogoIcon className="w-4" />
-            <span className="font-medium text-foreground!">Hospital</span>
+            <span className="font-medium text-foreground!">Netcare</span>
           </div>
           <div className="flex flex-col space-y-1">
             <h1 className="font-bold text-2xl tracking-wide">Fazer login</h1>

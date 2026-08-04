@@ -1,19 +1,8 @@
+//import { getFirebaseErrorMessage } from "@/lib/firebase/firebase-errors";
 import { doc, getDoc } from "firebase/firestore";
-
 import { db } from "@/lib/firebase/config";
-import type { UserRole } from "@/lib/roles";
-import type { UserData } from "@/types/user";
 
-export interface CreateUserData {
-  fname: string;
-  lname: string;
-  email: string;
-  password: string;
-  phone: string;
-  country: string;
-  gender: "male" | "female" | "other";
-  role: UserRole;
-}
+import type { UserData } from "@/types/user";
 
 const usersCollection = "users";
 
@@ -21,7 +10,7 @@ function getUserDocument(uid: string) {
   return doc(db, usersCollection, uid);
 }
 
-export async function createUser(data: CreateUserData): Promise<string> {
+export async function createUser(data: UserData): Promise<string> {
   const response = await fetch("/api/users", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
