@@ -1,3 +1,5 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
+
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -39,6 +41,7 @@ export default function RootLayout({
               <div className="relative z-9999">
                 <Toaster position="top-center" />
               </div>
+              <SpeedInsights/>
               {children}
             </TooltipProvider>
           </>
