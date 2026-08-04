@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 
 import { getCurrentUser, logout } from "@/lib/firebase/auth";
 import { getUserProfile } from "@/services/users";
-import { UserData } from "@/types/UserData";
+import { UserData } from "@/types/user";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
